@@ -1,0 +1,44 @@
+Privacy Policy for GlassVault
+Effective Date: December 3, 2026
+Developer / Publisher: Drafted Games
+App Name: GlassVault
+Package ID: com.draftedgames.vault
+Contact Email: bganother15@gmail.com
+
+1. Overview & Zero-Knowledge Principle
+  Drafted Games ("we", "our", or "us") built GlassVault as a zero-knowledge card wallet and password vault. Your payment cards, CVVs, ATM PINs, banking IDs, and passwords are encrypted locally on your device using 256-bit AES-GCM before they are stored on your phone or synced to your cloud vault. We cannot read your Master PIN or your unencrypted secrets.
+  GlassVault contains no advertisements, embeds no third-party analytics or tracking SDKs, and never sells, rents, or shares your data with third parties.
+2. Information We Process
+  A. Guest Mode (100% On-Device)
+    What is stored: Encrypted payment cards, multi-ID credentials, custom categories, and local preferences (such as theme and lock timers).
+    Where it is stored: Strictly on your device inside app-private storage. Nothing is transmitted to external servers.
+  B. Optional Google Sign-In & Cloud Sync
+    If you choose Continue with Google (or connect a Google Account from Guest Mode):
+    Account Information: Through official Android Credential Manager and Firebase Authentication, we process your Google User ID (UID), email address, and display name solely to authenticate your session and isolate your personal cloud vault.
+    Encrypted Vault Data: Your PIN-wrapped key envelope (kdfSalt, kdfIterations, wrappedKey, keyFingerprint, and biometric toggle) and encrypted items (encryptedPayload, iv, item type, category, display title/subtitle, card theme, favorite status, and timestamps) are synced over encrypted TLS to Google Cloud Firestore under per-user security rules (users/{uid}/...).
+    What never leaves your device: Your raw Master PIN and unencrypted card numbers, CVVs, ATM PINs, or passwords are never transmitted to Google or Drafted Games.
+  C. Offline Encrypted Backups (.gvbak)
+    When you export or import an offline .gvbak backup, encryption and decryption happen locally on your device using the passphrase you choose, via Android's system document picker.
+3. Security Practices & Device Controls
+  Encryption & Key Derivation: Vault keys are wrapped using PBKDF2WithHmacSHA256 (100,000 iterations) from your Master PIN and encrypted using AES-256-GCM.
+  Biometric Unlock: Fingerprint or face unlock uses Android's BiometricPrompt and Android Keystore. Biometric data stays on your device hardware and is never accessed or stored by GlassVault.
+  Screenshot & Recents Protection: Enabling Block Screenshots activates Android FLAG_SECURE to block screenshots and hide vault previews in the system app switcher.
+  Ownership-Verified Clipboard Auto-Clear: Secrets copied inside GlassVault are flagged as sensitive (on Android 13+) and automatically cleared after your chosen timeout only if the clipboard still contains text copied from GlassVault.
+  OS Auto-Backup Exclusion: Unauthenticated Android cloud Auto-Backup and device-to-device transfers are disabled (allowBackup="false" and strict backup exclusion rules) so local Keystore caches and private vault files are never backed up in unencrypted form.
+4. Permissions Used
+  Internet (INTERNET): Used only for optional Google Sign-In and Firestore cloud sync.
+  Biometrics (USE_BIOMETRIC): Optional, used only when you enable Biometric Quick-Unlock.
+  Notifications (POST_NOTIFICATIONS): Optional, used solely to deliver local, on-device card payment due, statement cycle, and expiry renewal reminders scheduled via Android AlarmManager.
+  No Invasive Permissions: GlassVault does not request Camera, Location, Contacts, SMS, Microphone, or broad Storage/Media permissions.
+5. Third-Party Infrastructure
+  When optional cloud sync is enabled, GlassVault uses Google Firebase Authentication, Android Credential Manager, and Google Cloud Firestore. Google's handling of authentication and cloud infrastructure is governed by the Google Privacy Policy (https://policies.google.com/privacy).
+6. Data Retention & Deletion
+  Within the App: You can delete any individual card or credential anytime, or immediately wipe all local Guest Mode data under Security → Erase Local Guest Data.
+  Cloud Vault / Account Deletion: You can sign out anytime from Security Settings. To request permanent deletion of your Firebase Authentication account and encrypted Firestore cloud vault data, email bganother15@gmail.com from your registered email with the subject "GlassVault Account Deletion Request".
+7. Children's Privacy
+  GlassVault is not intended for children under 13 (or the minimum digital consent age in your jurisdiction), and we do not knowingly collect personal information from children.
+8. Changes to This Policy
+  We may update this Privacy Policy from time to time. Updates take effect when posted with a revised Effective Date above.
+9. Contact Us
+  Drafted Games
+  Email: bganother15@gmail.com
