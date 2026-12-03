@@ -1,0 +1,14 @@
+Delete Your GlassVault Account & Data — Drafted Games
+  This page explains how users of GlassVault (published by Drafted Games) can request deletion of their cloud account and associated data.
+
+How to Request Account Deletion:
+  Send an email from your registered Google account email address to bganother15@gmail.com with the subject "GlassVault Account Deletion Request".
+  Include the Google email address linked to your GlassVault cloud vault.
+
+What Data Is Deleted:
+  Upon verifying your request, Drafted Games will permanently delete:
+  Your Firebase Authentication account record (User ID, email address, and display name).
+  Your Cloud Firestore encrypted vault (users/{uid}/vault_meta/envelope and all users/{uid}/vault_items documents).
+
+Data Retention:
+  No personal data or vault records are retained after deletion is completed (processed within 7 days of verification). Data stored locally in Guest Mode is never uploaded and can be wiped anytime directly inside the app via Security → Erase Local Guest Data.
